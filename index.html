@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pvt Ltd Compliance Canvas & Filing Matrix</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Font Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            500: '#0284c7',
+                            600: '#0369a1',
+                            900: '#0c4a6e',
+                        },
+                        caRole: '#0284c7',    /* CA Blue */
+                        dirRole: '#10b981',   /* Director Green */
+                        csRole: '#8b5cf6',    /* CS Purple */
+                        jointRole: '#f59e0b', /* Joint Amber */
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans min-h-screen flex flex-col antialiased selection:bg-sky-500 selection:text-white">
+
+    <!-- Top Header Navigation -->
+    <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="p-2 bg-sky-500/10 border border-sky-500/20 rounded-xl text-sky-400">
+                    <i class="fa-solid fa-scale-balanced text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg text-white tracking-tight flex items-center gap-2">
+                        Pvt Ltd Compliance Canvas
+                        <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                            Small Co. Active (ARR &lt; ₹12L)
+                        </span>
+                    </h1>
+                    <p class="text-xs text-slate-400">Official Indian MCA & Income Tax Filing Architecture</p>
+                </div>
+            </div>
+
+            <!-- Quick Summary Badges -->
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+                <div class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/60 flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+                    <span class="text-slate-300">CA Exclusive: <strong class="text-white">1 Task</strong></span>
+                </div>
+                <div class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/60 flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span class="text-slate-300">Director Direct: <strong class="text-white">8 Tasks</strong></span>
+                </div>
+                <div class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/60 flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-purple-400"></span>
+                    <span class="text-slate-300">CS Needed: <strong class="text-slate-400">Exempt (<₹12L)</strong></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Small Co Notice Bar -->
+    <div class="bg-gradient-to-r from-sky-950/60 via-slate-900 to-slate-950 border-b border-sky-500/20 px-4 py-2.5 text-xs text-slate-300">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-circle-info text-sky-400 text-sm"></i>
+                <span><strong>Section 2(85) Small Company Privileges Applied:</strong> Annual Return is simplified to <strong>MGT-7A</strong> (No CS certificate required). Board meetings reduced to <strong>2/year</strong>. Statutory Audit by CA remains mandatory.</span>
+            </div>
+            <a href="#scaling-roadmap" class="text-sky-400 hover:text-sky-300 underline font-medium whitespace-nowrap">View Scaling Thresholds &rarr;</a>
+        </div>
+    </div>
+
+    <!-- CA EXCLUSIVE SIGNATURE HIGHLIGHT CALLOUT -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+        <div class="bg-gradient-to-r from-sky-950/80 via-slate-900 to-slate-900 border border-sky-500/40 rounded-2xl p-5 shadow-lg relative overflow-hidden">
+            <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-sky-500/10 rounded-full blur-2xl pointer-events-none"></div>
+            
+            <div class="flex items-start gap-4">
+                <div class="p-3 bg-sky-500/20 text-sky-400 border border-sky-500/30 rounded-xl text-2xl shrink-0">
+                    <i class="fa-solid fa-file-signature"></i>
+                </div>
+                <div class="space-y-3 flex-1">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-sky-500/20 pb-2">
+                        <div>
+                            <h2 class="text-base font-bold text-white flex items-center gap-2">
+                                <span class="px-2 py-0.5 rounded text-[11px] uppercase tracking-wider font-semibold bg-sky-500 text-slate-950">CA Exclusive</span>
+                                Filings & Documents Requiring ONLY a CA Signature
+                            </h2>
+                            <p class="text-xs text-sky-200/80">These statutory documents CANNOT be signed by Directors or CS; they must be issued/uploaded by a Practicing CA with an active Membership & UDIN.</p>
+                        </div>
+                        <span class="text-[11px] font-mono bg-slate-900 border border-sky-500/30 text-sky-300 px-3 py-1 rounded-lg">UDIN Mandatory</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                        <!-- CA Exclusive 1 -->
+                        <div class="bg-slate-900/90 border border-sky-500/30 p-3 rounded-xl space-y-1">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-sky-300 text-xs">1. Statutory Audit Report</span>
+                                <span class="text-[10px] bg-sky-500/20 text-sky-300 px-1.5 py-0.5 rounded font-mono">Sec 143</span>
+                            </div>
+                            <p class="text-slate-300 text-[11px]">Issued & signed <strong>solely by Statutory Auditor (Practicing CA)</strong>. Attached inside Form AOC-4.</p>
+                            <span class="inline-block text-[10px] text-emerald-400 font-medium pt-1"><i class="fa-solid fa-shield-halved mr-1"></i> Mandatory for ALL Pvt Ltds (even ₹0 revenue)</span>
+                        </div>
+
+                        <!-- CA Exclusive 2 -->
+                        <div class="bg-slate-900/90 border border-sky-500/30 p-3 rounded-xl space-y-1">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-sky-300 text-xs">2. Form 3CA/3CB & 3CD (Tax Audit)</span>
+                                <span class="text-[10px] bg-amber-500/20 text-amber-300 px-1.5 py-0.5 rounded font-mono">Sec 44AB</span>
+                            </div>
+                            <p class="text-slate-300 text-[11px]">Uploaded directly on IT Portal by <strong>Tax Auditor (CA)</strong> using CA's digital signature.</p>
+                            <span class="inline-block text-[10px] text-amber-400 font-medium pt-1"><i class="fa-solid fa-chart-line mr-1"></i> Triggered when Turnover &gt; ₹1 Cr / ₹10 Cr</span>
+                        </div>
+
+                        <!-- CA Exclusive 3 -->
+                        <div class="bg-slate-900/90 border border-sky-500/30 p-3 rounded-xl space-y-1">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-sky-300 text-xs">3. Net Worth & Solvency Certificates</span>
+                                <span class="text-[10px] bg-purple-500/20 text-purple-300 px-1.5 py-0.5 rounded font-mono">ICAI UDIN</span>
+                            </div>
+                            <p class="text-slate-300 text-[11px]">Certificates for banks, tenders, or ROC certifying turnover/net worth require <strong>CA Signature + UDIN</strong>.</p>
+                            <span class="inline-block text-[10px] text-slate-400 font-medium pt-1"><i class="fa-solid fa-building mr-1"></i> Required on-demand / tenders</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Interactive Controls -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 w-full space-y-6">
+
+        <div class="bg-slate-800/40 border border-slate-800 rounded-2xl p-4 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+            <!-- Search Box -->
+            <div class="relative flex-1">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                <input type="text" id="searchInput" placeholder="Search forms (e.g. AOC-4, Statutory Audit, Tax Audit)..." 
+                    class="w-full pl-10 pr-4 py-2 bg-slate-900/90 border border-slate-700/70 rounded-xl text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-sky-500 transition-colors">
+            </div>
+
+            <!-- Role Filters -->
+            <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                <span class="text-slate-400 font-medium mr-1">Filter Role:</span>
+                <button onclick="filterRole('all')" id="btn-role-all" class="role-btn px-3 py-1.5 rounded-lg bg-sky-500 text-white font-medium transition-all">All Roles</button>
+                <button onclick="filterRole('ca')" id="btn-role-ca" class="role-btn px-3 py-1.5 rounded-lg bg-slate-900 border border-sky-500/30 text-sky-400 hover:bg-sky-500/10 transition-all">
+                    <i class="fa-solid fa-user-check mr-1 text-xs"></i> CA Exclusive
+                </button>
+                <button onclick="filterRole('director')" id="btn-role-director" class="role-btn px-3 py-1.5 rounded-lg bg-slate-900 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/10 transition-all">
+                    <i class="fa-solid fa-user text-xs mr-1"></i> Director Direct
+                </button>
+                <button onclick="filterRole('joint')" id="btn-role-joint" class="role-btn px-3 py-1.5 rounded-lg bg-slate-900 border border-amber-500/30 text-amber-400 hover:bg-amber-500/10 transition-all">
+                    <i class="fa-solid fa-handshake text-xs mr-1"></i> Joint / Certified
+                </button>
+                <button onclick="filterRole('cs')" id="btn-role-cs" class="role-btn px-3 py-1.5 rounded-lg bg-slate-900 border border-purple-500/30 text-purple-400 hover:bg-purple-500/10 transition-all">
+                    <i class="fa-solid fa-user-tie text-xs mr-1"></i> CS Only (Scale Stage)
+                </button>
+            </div>
+        </div>
+
+        <!-- SECTION 1: RECURRING ANNUAL COMPLIANCE -->
+        <section class="space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-3 h-3 rounded-full bg-sky-500"></div>
+                    <h2 class="text-lg font-bold text-white tracking-wide">1. Recurring Annual Compliance (Every Financial Year)</h2>
+                    <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-0.5 rounded-full border border-slate-700">Compulsory</span>
+                </div>
+                <span class="text-xs text-slate-400 hidden sm:inline">Triggers annually post March 31</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- A. Submitted to Government -->
+                <div class="bg-slate-950/60 border border-slate-800/80 rounded-2xl p-5 space-y-4">
+                    <div class="flex items-center justify-between pb-2 border-b border-slate-800/60">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-building-columns text-sky-400 text-sm"></i>
+                            <h3 class="font-semibold text-sm text-slate-200">Government Submissions (MCA / Tax Portals)</h3>
+                        </div>
+                        <span class="text-[11px] text-slate-400 uppercase tracking-wider font-semibold">External</span>
+                    </div>
+
+                    <div class="space-y-3" id="recurring-gov-container">
+                        <!-- AOC-4 -->
+                        <div class="compliance-card p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-slate-700 transition-all text-xs space-y-2" data-role="joint" data-type="recurring" data-gov="true">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <span class="font-mono text-sky-400 font-bold text-sm">Form AOC-4</span>
+                                    <h4 class="font-semibold text-slate-100 text-sm">Financial Statements & Auditor Report</h4>
+                                </div>
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20 whitespace-nowrap">
+                                    <i class="fa-solid fa-handshake mr-1"></i> Joint (Director + CA)
+                                </span>
+                            </div>
+                            <p class="text-slate-400 leading-relaxed">Files Audited Balance Sheet, P&L, and Directors' Report with ROC.</p>
+                            <div class="pt-2 border-t border-slate-800/60 flex items-center justify-between text-[11px]">
+                                <span class="text-slate-400"><i class="fa-regular fa-clock text-slate-400 mr-1"></i> Due: 30 days from AGM (Oct 30)</span>
+                                <span class="text-rose-400 font-mono">Fine: ₹100/day (No Cap)</span>
+                            </div>
+                        </div>
+
+                        <!-- MGT-7A -->
+                        <div class="compliance-card p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-slate-700 transition-all text-xs space-y-2" data-role="director" data-type="recurring" data-gov="true">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <span class="font-mono text-emerald-400 font-bold text-sm">Form MGT-7A</span>
+                                    <h4 class="font-semibold text-slate-100 text-sm">Abridged Annual Return (Small Companies)</h4>
+                                </div>
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 whitespace-nowrap">
+                                    <i class="fa-solid fa-user mr-1"></i> Director Direct
+                                </span>
+                            </div>
+                            <p class="text-slate-400 leading-relaxed">Discloses shareholding pattern, directors, and capital. <strong class="text-slate-200">No CS certificate required for Small Co (&lt;₹12L ARR).</strong></p>
+                            <div class="pt-2 border-t border-slate-800/60 flex items-center justify-between text-[11px]">
+                                <span class="text-slate-400"><i class="fa-regular fa-clock text-slate-400 mr-1"></i> Due: 60 days from AGM (Nov 28)</span>
+                                <span class="text-rose-400 font-mono">Fine: ₹100/day (No Cap)</span>
+                            </div>
+                        </div>
+
+                        <!-- ITR-6 -->
+                        <div class="compliance-card p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-slate-700 transition-all text-xs space-y-2" data-role="director" data-type="recurring" data-gov="true">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <span class="font-mono text-emerald-400 font-bold text-sm">Form ITR-6</span>
+                                    <h4 class="font-semibold text-slate-100 text-sm">Corporate Income Tax Return</h4>
+                                </div>
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 whitespace-nowrap">
+                                    <i class="fa-solid fa-user mr-1"></i> Director Direct
+                                </span>
+                            </div>
+                            <p class="text-slate-400 leading-relaxed">Corporate income tax return submitted on Income Tax Portal using Director DSC. (CA can assist with calculation).</p>
+                            <div class="pt-2 border-t border-slate-800/60 flex items-center justify-between text-[11px]">
+                                <span class="text-slate-400"><i class="fa-regular fa-clock text-slate-400 mr-1"></i> Due: October 31</span>
+                                <span class="text-rose-400 font-mono">Fine: ₹5,000–₹10,000 + 1%/mo</span>
+                            </div>
+                        </div>
+
+                        <!-- DIR-3 KYC -->
+                        <div class="compliance-card p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-slate-700 transition-all text-xs space-y-2" data-role="director" data-type="recurring" data-gov="true">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <span class="font-mono text-emerald-400 font-bold text-sm">Form DIR-3 KYC</span>
+                                    <h4 class="font-semibold text-slate-100 text-sm">Director DIN Verification</h4>
+                                </div>
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 whitespace-nowrap">
+                                    <i class="fa-solid fa-user mr-1"></i> Director Direct
+                                </span>
+                            </div>
+                            <p class="text-slate-400 leading-relaxed">Annual OTP/Web verification of Director details. Director can complete on MCA portal directly.</p>
+                            <div class="pt-2 border-t border-slate-800/60 flex items-center justify-between text-[11px]">
+                                <span class="text-slate-400"><i class="fa-regular fa-clock text-slate-400 mr-1"></i> Due: September 30</span>
+                                <span class="text-rose-400 font-mono">Penalty: ₹5,000 per DIN</span>
+                            </div>
+                        </div>
+
+                        <!-- DPT-3 -->
+                        <div class="compliance-card p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-slate-700 transition-all text-xs space-y-2" data-role="director" data-type="recurring" data-gov="true">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <span class="font-mono text-emerald-400 font-bold text-sm">Form DPT-3</span>
+                                    <h4 class="font-semibold text-slate-100 text-sm">Return of Outstanding Loans & Deposits</h4>
+                                </div>
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 whitespace-nowrap">
+                                    <i class="fa-solid fa-user mr-1"></i> Director Direct
+                                </span>
+                            </div>
+                            <p class="text-slate-400 leading-relaxed">Reports loans taken from directors or exempted entities. For small co exempt loans, <strong class="text-slate-200">no CA certificate required</strong>.</p>
+                            <div class="pt-2 border-t border-slate-800/60 flex items-center justify-between text-[11px]">
+                                <span class="text-slate-400"><i class="fa-regular fa-clock text-slate-400 mr-1"></i> Due: June 30</span>
+                                <span class="text-rose-400 font-mono">Fine: ₹5,000/day</span>
+                            </div>
+                        </div>
+
+                        <!-- MSME-1 -->
+                        <div class="compliance-card p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-slate-700 transition-all text-xs space-y-2" data-role="director" data-type="recurring" data-gov="true">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <span class="font-mono text-emerald-400 font-bold text-sm">Form MSME-1</span>
+                                    <h4 class="font-semibold text-slate-100 text-sm">Half-Yearly MSME Outstanding Dues</h4>
+                                </div>
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 whitespace-nowrap">
+                                    <i class="fa-solid fa-user mr-1"></i> Director Direct
+                                </span>
+                            </div>
+                            <p class="text-slate-400 leading-relaxed">Filed only if vendor payments to MSMEs are delayed > 45 days. Signed directly by Director.</p>
+                            <div class="pt-2 border-t border-slate-800/60 flex items-center justify-between text-[11px]">
+                                <span class="text-slate-400"><i class="fa-regular fa-clock text-slate-400 mr-1"></i> Due: April 30 & October 31</span>
+                                <span class="text-rose-400 font-mono">Fine: Up to ₹3 Lakhs</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- B. Internal Statutory Papers -->
+                <div class="bg-slate-950/60 border border-slate-800/80 rounded-2xl p-5 space-y-4">
+                    <div class="flex items-center justify-between pb-2 border-b border-slate-800/60">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-folder-closed text-emerald-400 text-sm"></i>
+                            <h3 class="font-semibold text-sm text-slate-200">Internal Statutory Records (In-House Only)</h3>
+                        </div>
+                        <span class="text-[11px] text-slate-400 uppercase tracking-wider font-semibold">Internal</span>
+                    </div>
+
+                    <div class="space-y-3" id="recurring-internal-container">
+                        <!-- Statutory Audit Report -->
+                        <div class="compliance-card p-3.5 rounded-xl bg-slate-900/90 border border-sky-500/40 hover:border-sky-400 transition-all text-xs space-y-2" data-role="ca" data-type="recurring" data-gov="false">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <span class="font-mono text-sky-400 font-bold text-sm">Statutory Audit Report</span>
+                                    <h4 class="font-semibold text-slate-100 text-sm">Independent CA Financial Audit</h4>
+                                </div>
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/40 whitespace-nowrap">
+                                    <i class="fa-solid fa-user-check mr-1"></i> CA ONLY SIGNATURE
+                                </span>
+                            </div>
+                            <p class="text-slate-300 leading-relaxed">Independent audit of Balance Sheet and P&L signed and issued <strong>exclusively by a practicing CA</strong> with Membership No. & UDIN. <strong class="text-white">Mandatory even if revenue is exactly ₹0.</strong></p>
+                            <div class="pt-2 border-t border-slate-800/60 flex items-center justify-between text-[11px]">
+                                <span class="text-slate-400"><i class="fa-regular fa-clock text-slate-400 mr-1"></i> Due: Prior to AGM</span>
+                                <span class="text-rose-400 font-mono">Blocks AOC-4 Filing</span>
+                            </div>
+                        </div>
+
+                        <!-- Board Meetings & Minutes -->
+                        <div class="compliance-card p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-slate-700 transition-all text-xs space-y-2" data-role="director" data-type="recurring" data-gov="false">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <span class="font-mono text-emerald-400 font-bold text-sm">Board Meetings & Minutes</span>
+                                    <h4 class="font-semibold text-slate-100 text-sm">Board Resolutions & Minutes Book</h4>
+                                </div>
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 whitespace-nowrap">
+                                    <i class="fa-solid fa-user mr-1"></i> Director Direct
+                                </span>
+                            </div>
+                            <p class="text-slate-400 leading-relaxed">Small Companies require <strong class="text-slate-200">minimum 2 Board Meetings/year</strong> (1 in each half year). Drafted and signed in-house in Minutes Book.</p>
+                            <div class="pt-2 border-t border-slate-800/60 flex items-center justify-between text-[11px]">
+                                <span class="text-slate-400"><i class="fa-regular fa-clock text-slate-400 mr-1"></i> Within 30 days of meeting</span>
+                                <span class="text-rose-400 font-mono">Fine up to ₹5 Lakh</span>
+                            </div>
+                        </div>
+
+                        <!-- MBP-1 & DIR-8 -->
+                        <div class="compliance-card p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-slate-700 transition-all text-xs space-y-2" data-role="director" data-type="recurring" data-gov="false">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <span class="font-mono text-emerald-400 font-bold text-sm">Form MBP-1 & DIR-8</span>
+                                    <h4 class="font-semibold text-slate-100 text-sm">Director Disclosures & Disqualification</h4>
+                                </div>
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 whitespace-nowrap">
+                                    <i class="fa-solid fa-user mr-1"></i> Director Direct
+                                </span>
+                            </div>
+                            <p class="text-slate-400 leading-relaxed">Directors disclose interest in other firms (MBP-1) and declare non-disqualification (DIR-8). Signed internally at first Board Meeting of FY.</p>
+                            <div class="pt-2 border-t border-slate-800/60 flex items-center justify-between text-[11px]">
+                                <span class="text-slate-400"><i class="fa-regular fa-clock text-slate-400 mr-1"></i> First Board Meeting of FY</span>
+                                <span class="text-rose-400 font-mono">Fine: ₹50,000/Director</span>
+                            </div>
+                        </div>
+
+                        <!-- Statutory Registers -->
+                        <div class="compliance-card p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-slate-700 transition-all text-xs space-y-2" data-role="director" data-type="recurring" data-gov="false">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <span class="font-mono text-emerald-400 font-bold text-sm">Statutory Registers</span>
+                                    <h4 class="font-semibold text-slate-100 text-sm">Registers of Members, Directors & Transfers</h4>
+                                </div>
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 whitespace-nowrap">
+                                    <i class="fa-solid fa-user mr-1"></i> Director Direct
+                                </span>
+                            </div>
+                            <p class="text-slate-400 leading-relaxed">Maintenance of Registers MGT-1 (Members), SH-4 (Transfers), and MBP-2 (Loans) kept at the registered office.</p>
+                            <div class="pt-2 border-t border-slate-800/60 flex items-center justify-between text-[11px]">
+                                <span class="text-slate-400"><i class="fa-regular fa-clock text-slate-400 mr-1"></i> Updated Continuously</span>
+                                <span class="text-rose-400 font-mono">Fine: ₹50k to ₹3 Lakhs</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: EVENT-BASED COMPLIANCE -->
+        <section class="space-y-4 pt-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-3 h-3 rounded-full bg-amber-500"></div>
+                    <h2 class="text-lg font-bold text-white tracking-wide">2. Event-Based Compliance (Triggered ONLY When Specific Actions Occur)</h2>
+                </div>
+                <span class="text-xs text-slate-400 hidden sm:inline">No action required if no internal changes occur</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- A. Event-Based Government Submissions -->
+                <div class="bg-slate-950/60 border border-slate-800/80 rounded-2xl p-5 space-y-4">
+                    <div class="flex items-center justify-between pb-2 border-b border-slate-800/60">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-file-export text-amber-400 text-sm"></i>
+                            <h3 class="font-semibold text-sm text-slate-200">Government Portal Submissions</h3>
+                        </div>
+                        <span class="text-[11px] text-slate-400 uppercase tracking-wider font-semibold">External</span>
+                    </div>
+
+                    <div class="space-y-3" id="event-gov-container">
+                        <!-- INC-20A -->
+                        <div class="compliance-card p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-slate-700 transition-all text-xs space-y-2" data-role="joint" data-type="event" data-gov="true">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <span class="font-mono text-amber-400 font-bold text-sm">Form INC-20A</span>
+                                    <h4 class="font-semibold text-slate-100 text-sm">Commencement of Business Declaration</h4>
+                                </div>
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20 whitespace-nowrap">
+                                    <i class="fa-solid fa-handshake mr-1"></i> Director + Professional
+                                </span>
+                            </div>
+                            <p class="text-slate-400 leading-relaxed">One-time declaration filed after subscribers deposit initial share capital into bank account.</p>
+                            <div class="pt-2 border-t border-slate-800/60 flex items-center justify-between text-[11px]">
+                                <span class="text-slate-400"><i class="fa-regular fa-clock text-slate-400 mr-1"></i> Due: Within 180 days of COI</span>
+                                <span class="text-rose-400 font-mono">Company Strike-Off Risk</span>
+                            </div>
+                        </div>
+
+                        <!-- ADT-1 -->
+                        <div class="compliance-card p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-slate-700 transition-all text-xs space-y-2" data-role="director" data-type="event" data-gov="true">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <span class="font-mono text-emerald-400 font-bold text-sm">Form ADT-1</span>
+                                    <h4 class="font-semibold text-slate-100 text-sm">Notice of Statutory Auditor Appointment</h4>
+                                </div>
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 whitespace-nowrap">
+                                    <i class="fa-solid fa-user mr-1"></i> Director Direct
+                                </span>
+                            </div>
+                            <p class="text-slate-400 leading-relaxed">Notice sent to ROC after Board or AGM appoints/re-appoints Statutory Auditor.</p>
+                            <div class="pt-2 border-t border-slate-800/60 flex items-center justify-between text-[11px]">
+                                <span class="text-slate-400"><i class="fa-regular fa-clock text-slate-400 mr-1"></i> Due: Within 15 days of Board/AGM</span>
+                                <span class="text-rose-400 font-mono">Late Fees: ₹50–₹100/day</span>
+                            </div>
+                        </div>
+
+                        <!-- INC-22 -->
+                        <div class="compliance-card p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-slate-700 transition-all text-xs space-y-2" data-role="joint" data-type="event" data-gov="true">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <span class="font-mono text-amber-400 font-bold text-sm">Form INC-22</span>
+                                    <h4 class="font-semibold text-slate-100 text-sm">Change of Registered Office Address</h4>
+                                </div>
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20 whitespace-nowrap">
+                                    <i class="fa-solid fa-handshake mr-1"></i> Director + Professional
+                                </span>
+                            </div>
+                            <p class="text-slate-400 leading-relaxed">Filed only when shifting company registered office location.</p>
+                            <div class="pt-2 border-t border-slate-800/60 flex items-center justify-between text-[11px]">
+                                <span class="text-slate-400"><i class="fa-regular fa-clock text-slate-400 mr-1"></i> Due: Within 30 days of change</span>
+                                <span class="text-rose-400 font-mono">Fine: ₹1,000/day</span>
+                            </div>
+                        </div>
+
+                        <!-- DIR-12 -->
+                        <div class="compliance-card p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-slate-700 transition-all text-xs space-y-2" data-role="joint" data-type="event" data-gov="true">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <span class="font-mono text-amber-400 font-bold text-sm">Form DIR-12</span>
+                                    <h4 class="font-semibold text-slate-100 text-sm">Director Addition / Resignation</h4>
+                                </div>
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20 whitespace-nowrap">
+                                    <i class="fa-solid fa-handshake mr-1"></i> Director + Professional
+                                </span>
+                            </div>
+                            <p class="text-slate-400 leading-relaxed">Filed whenever appointing a new director or accepting a director resignation.</p>
+                            <div class="pt-2 border-t border-slate-800/60 flex items-center justify-between text-[11px]">
+                                <span class="text-slate-400"><i class="fa-regular fa-clock text-slate-400 mr-1"></i> Due: Within 30 days of event</span>
+                                <span class="text-rose-400 font-mono">Late fees accrue daily</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- B. Event-Based Internal Paperwork -->
+                <div class="bg-slate-950/60 border border-slate-800/80 rounded-2xl p-5 space-y-4">
+                    <div class="flex items-center justify-between pb-2 border-b border-slate-800/60">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-file-signature text-purple-400 text-sm"></i>
+                            <h3 class="font-semibold text-sm text-slate-200">Internal Paperwork & Resolutions</h3>
+                        </div>
+                        <span class="text-[11px] text-slate-400 uppercase tracking-wider font-semibold">Internal</span>
+                    </div>
+
+                    <div class="space-y-3" id="event-internal-container">
+                        <!-- Board Resolutions for Bank Opening -->
+                        <div class="compliance-card p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-slate-700 transition-all text-xs space-y-2" data-role="director" data-type="event" data-gov="false">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <span class="font-mono text-emerald-400 font-bold text-sm">Bank Board Resolutions</span>
+                                    <h4 class="font-semibold text-slate-100 text-sm">Bank Account Opening & Authorized Signatories</h4>
+                                </div>
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 whitespace-nowrap">
+                                    <i class="fa-solid fa-user mr-1"></i> Director Direct
+                                </span>
+                            </div>
+                            <p class="text-slate-400 leading-relaxed">Passed during First Board Meeting to authorize directors to open and operate corporate bank account.</p>
+                            <div class="pt-2 border-t border-slate-800/60 flex items-center justify-between text-[11px]">
+                                <span class="text-slate-400"><i class="fa-regular fa-clock text-slate-400 mr-1"></i> Executed in First Board Meeting</span>
+                                <span class="text-slate-400">Internal Document</span>
+                            </div>
+                        </div>
+
+                        <!-- Share Certificates -->
+                        <div class="compliance-card p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-slate-700 transition-all text-xs space-y-2" data-role="director" data-type="event" data-gov="false">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <span class="font-mono text-emerald-400 font-bold text-sm">Share Certificates</span>
+                                    <h4 class="font-semibold text-slate-100 text-sm">Issuance & Stamping of Certificates</h4>
+                                </div>
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 whitespace-nowrap">
+                                    <i class="fa-solid fa-user mr-1"></i> Director Direct
+                                </span>
+                            </div>
+                            <p class="text-slate-400 leading-relaxed">Printed share certificates signed by 2 directors and stamped with state stamp duty upon receipt of capital.</p>
+                            <div class="pt-2 border-t border-slate-800/60 flex items-center justify-between text-[11px]">
+                                <span class="text-slate-400"><i class="fa-regular fa-clock text-slate-400 mr-1"></i> Within 60 days of incorporation</span>
+                                <span class="text-rose-400 font-mono">State Duty Penalties</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: SCALING THRESHOLD ROADMAP -->
+        <section id="scaling-roadmap" class="space-y-4 pt-6 border-t border-slate-800">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-lg font-bold text-white tracking-wide flex items-center gap-2">
+                        <i class="fa-solid fa-chart-line text-sky-400"></i>
+                        3. Compliance Scaling Roadmap (What Unlocks as You Grow)
+                    </h2>
+                    <p class="text-xs text-slate-400">Track how compliance requirements upgrade automatically across financial milestones.</p>
+                </div>
+            </div>
+
+            <!-- Horizontal Threshold Flow -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                
+                <!-- Stage 1 (Current) -->
+                <div class="p-4 rounded-2xl bg-sky-950/30 border-2 border-sky-500/40 relative space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded bg-sky-500 text-slate-950">STAGE 1 (YOUR STAGE)</span>
+                        <i class="fa-solid fa-circle-check text-sky-400"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-base">Small Co. (ARR &lt; ₹12L)</h3>
+                    <p class="text-xs text-slate-300">Capital ≤ ₹4 Cr & Turnover ≤ ₹40 Cr</p>
+                    <ul class="text-xs space-y-1.5 text-slate-400 border-t border-slate-800 pt-3">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-sky-400 text-[10px]"></i> Statutory Audit by CA</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-sky-400 text-[10px]"></i> Form MGT-7A (No CS needed)</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-sky-400 text-[10px]"></i> 2 Board Meetings / Year</li>
+                        <li class="flex items-center gap-2 text-slate-500 line-through"><i class="fa-solid fa-xmark text-[10px]"></i> GST (Unless > ₹20L)</li>
+                    </ul>
+                </div>
+
+                <!-- Stage 2 -->
+                <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded bg-slate-800 text-slate-300">STAGE 2</span>
+                        <span class="text-[10px] text-slate-500">Revenue Threshold</span>
+                    </div>
+                    <h3 class="font-bold text-white text-base">Turnover &gt; ₹20L / ₹1 Cr</h3>
+                    <p class="text-xs text-slate-300">GST & Tax Audit Milestones</p>
+                    <ul class="text-xs space-y-1.5 text-slate-400 border-t border-slate-800 pt-3">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-plus text-amber-400 text-[10px]"></i> <strong>₹20L ARR:</strong> Mandatory GST Registration</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-plus text-amber-400 text-[10px]"></i> <strong>₹1 Cr ARR:</strong> Tax Audit Report (Form 3CD by CA)</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-plus text-amber-400 text-[10px]"></i> Monthly GST Returns (GSTR-1, 3B)</li>
+                    </ul>
+                </div>
+
+                <!-- Stage 3 -->
+                <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded bg-slate-800 text-slate-300">STAGE 3</span>
+                        <span class="text-[10px] text-slate-500">Exits Small Co</span>
+                    </div>
+                    <h3 class="font-bold text-white text-base">Turnover &gt; ₹40 Cr</h3>
+                    <p class="text-xs text-slate-300">Standard Private Limited Status</p>
+                    <ul class="text-xs space-y-1.5 text-slate-400 border-t border-slate-800 pt-3">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-plus text-purple-400 text-[10px]"></i> Full Form MGT-7 Annual Return</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-plus text-purple-400 text-[10px]"></i> 4 Board Meetings / Year</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-plus text-purple-400 text-[10px]"></i> Cash Flow Statement Mandatory</li>
+                    </ul>
+                </div>
+
+                <!-- Stage 4 -->
+                <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded bg-purple-500/20 text-purple-300">STAGE 4</span>
+                        <span class="text-[10px] text-slate-500">Large Enterprise</span>
+                    </div>
+                    <h3 class="font-bold text-white text-base">Capital &gt; ₹50Cr / Turnover &gt; ₹250Cr</h3>
+                    <p class="text-xs text-slate-300">Secretarial Audit Threshold</p>
+                    <ul class="text-xs space-y-1.5 text-slate-400 border-t border-slate-800 pt-3">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-exclamation text-purple-400 text-[10px]"></i> <strong>Secretarial Audit (MR-3):</strong> CS Only</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-exclamation text-purple-400 text-[10px]"></i> Mandatory Whole-Time CS Payroll</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-exclamation text-purple-400 text-[10px]"></i> CARO Auditor Reporting Rules</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 4: RESPONSIBILITY MATRIX TABLE -->
+        <section class="space-y-4 pt-4 border-t border-slate-800 pb-12">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-lg font-bold text-white tracking-wide">4. Summary Responsibility Matrix (At a Glance)</h2>
+                    <p class="text-xs text-slate-400">Quick reference for who signs, verifies, and uploads each document for ARR &lt; ₹12L.</p>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl border border-slate-800">
+                <table class="w-full text-left text-xs text-slate-300">
+                    <thead class="bg-slate-950 text-slate-400 uppercase tracking-wider text-[10px] border-b border-slate-800">
+                        <tr>
+                            <th class="py-3 px-4">Compliance Paper / Filing</th>
+                            <th class="py-3 px-4">Type</th>
+                            <th class="py-3 px-4">Destination</th>
+                            <th class="py-3 px-4">Signing / Execution Authority</th>
+                            <th class="py-3 px-4">CA Required?</th>
+                            <th class="py-3 px-4">CS Required?</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800/60 bg-slate-900/60 font-mono">
+                        <tr class="hover:bg-slate-800/40 transition-colors bg-sky-950/20 border-l-2 border-l-sky-500">
+                            <td class="py-3 px-4 font-sans font-medium text-slate-100 flex items-center gap-1.5">
+                                <i class="fa-solid fa-lock text-sky-400 text-xs"></i>
+                                Statutory Audit Report
+                            </td>
+                            <td class="py-3 px-4 text-sky-400">Recurring</td>
+                            <td class="py-3 px-4">Internal / AOC-4</td>
+                            <td class="py-3 px-4 font-sans"><span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40 font-bold">CA EXCLUSIVE SIGN-OFF</span></td>
+                            <td class="py-3 px-4 font-sans text-sky-300 font-bold"><i class="fa-solid fa-check"></i> CA Only (UDIN)</td>
+                            <td class="py-3 px-4 font-sans text-slate-500">Exempt</td>
+                        </tr>
+                        <tr class="hover:bg-slate-800/40 transition-colors bg-amber-950/20">
+                            <td class="py-3 px-4 font-sans font-medium text-slate-100 flex items-center gap-1.5">
+                                <i class="fa-solid fa-lock text-amber-400 text-xs"></i>
+                                Form 3CD / 3CA (Tax Audit)
+                            </td>
+                            <td class="py-3 px-4 text-amber-400">Scaling (&gt;₹1Cr)</td>
+                            <td class="py-3 px-4">Income Tax Portal</td>
+                            <td class="py-3 px-4 font-sans"><span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40 font-bold">CA EXCLUSIVE SIGN-OFF</span></td>
+                            <td class="py-3 px-4 font-sans text-sky-300 font-bold"><i class="fa-solid fa-check"></i> CA Only (UDIN)</td>
+                            <td class="py-3 px-4 font-sans text-slate-500">Exempt</td>
+                        </tr>
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="py-3 px-4 font-sans font-medium text-slate-100">Form AOC-4 (Financials)</td>
+                            <td class="py-3 px-4 text-sky-400">Recurring</td>
+                            <td class="py-3 px-4">MCA Portal</td>
+                            <td class="py-3 px-4 font-sans"><span class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">Joint (Director + CA)</span></td>
+                            <td class="py-3 px-4 font-sans text-emerald-400"><i class="fa-solid fa-check"></i> Audit Attached</td>
+                            <td class="py-3 px-4 font-sans text-slate-500">Exempt</td>
+                        </tr>
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="py-3 px-4 font-sans font-medium text-slate-100">Form MGT-7A (Annual Return)</td>
+                            <td class="py-3 px-4 text-sky-400">Recurring</td>
+                            <td class="py-3 px-4">MCA Portal</td>
+                            <td class="py-3 px-4 font-sans"><span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Director Direct</span></td>
+                            <td class="py-3 px-4 font-sans text-slate-500">No</td>
+                            <td class="py-3 px-4 font-sans text-slate-500">Exempt</td>
+                        </tr>
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="py-3 px-4 font-sans font-medium text-slate-100">Form ITR-6 (Income Tax)</td>
+                            <td class="py-3 px-4 text-sky-400">Recurring</td>
+                            <td class="py-3 px-4">Income Tax Portal</td>
+                            <td class="py-3 px-4 font-sans"><span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Director Direct</span></td>
+                            <td class="py-3 px-4 font-sans text-slate-400">Optional Assist</td>
+                            <td class="py-3 px-4 font-sans text-slate-500">No</td>
+                        </tr>
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="py-3 px-4 font-sans font-medium text-slate-100">DIR-3 KYC</td>
+                            <td class="py-3 px-4 text-sky-400">Recurring</td>
+                            <td class="py-3 px-4">MCA Portal</td>
+                            <td class="py-3 px-4 font-sans"><span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Director Direct</span></td>
+                            <td class="py-3 px-4 font-sans text-slate-500">No</td>
+                            <td class="py-3 px-4 font-sans text-slate-500">No</td>
+                        </tr>
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="py-3 px-4 font-sans font-medium text-slate-100">Form DPT-3 (Loans)</td>
+                            <td class="py-3 px-4 text-sky-400">Recurring</td>
+                            <td class="py-3 px-4">MCA Portal</td>
+                            <td class="py-3 px-4 font-sans"><span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Director Direct</span></td>
+                            <td class="py-3 px-4 font-sans text-slate-500">No (For exempt loans)</td>
+                            <td class="py-3 px-4 font-sans text-slate-500">No</td>
+                        </tr>
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="py-3 px-4 font-sans font-medium text-slate-100">Board Meeting Minutes</td>
+                            <td class="py-3 px-4 text-sky-400">Recurring</td>
+                            <td class="py-3 px-4">Internal Book</td>
+                            <td class="py-3 px-4 font-sans"><span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Director Direct</span></td>
+                            <td class="py-3 px-4 font-sans text-slate-500">No</td>
+                            <td class="py-3 px-4 font-sans text-slate-500">No</td>
+                        </tr>
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="py-3 px-4 font-sans font-medium text-slate-100">Form INC-20A (Commencement)</td>
+                            <td class="py-3 px-4 text-amber-400">Event-Based</td>
+                            <td class="py-3 px-4">MCA Portal</td>
+                            <td class="py-3 px-4 font-sans"><span class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">Joint (Director + Prof)</span></td>
+                            <td class="py-3 px-4 font-sans text-amber-400"><i class="fa-solid fa-check"></i> Certifies Form</td>
+                            <td class="py-3 px-4 font-sans text-amber-400">Can Certify</td>
+                        </tr>
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="py-3 px-4 font-sans font-medium text-slate-100">Form MR-3 (Secretarial Audit)</td>
+                            <td class="py-3 px-4 text-purple-400">Scaling Stage</td>
+                            <td class="py-3 px-4">MCA Portal</td>
+                            <td class="py-3 px-4 font-sans"><span class="px-2 py-0.5 rounded bg-purple-500/10 text-purple-400 border border-purple-500/20">CS Exclusive</span></td>
+                            <td class="py-3 px-4 font-sans text-slate-500">No</td>
+                            <td class="py-3 px-4 font-sans text-purple-400"><i class="fa-solid fa-check"></i> Mandatory (> ₹50Cr Cap)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 bg-slate-950 py-6 text-center text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <span>Pvt Ltd Corporate Compliance Matrix &bull; Compliant with Companies Act 2013</span>
+            <span class="text-slate-400">Active Entity: Small Company (&lt; ₹12 Lakhs ARR)</span>
+        </div>
+    </footer>
+
+    <!-- Interactive Filtering Script -->
+    <script>
+        let currentRoleFilter = 'all';
+
+        function filterRole(role) {
+            currentRoleFilter = role;
+            
+            // Update button styles
+            document.querySelectorAll('.role-btn').forEach(btn => {
+                btn.classList.remove('bg-sky-500', 'text-white');
+                btn.classList.add('bg-slate-900', 'text-slate-300');
+            });
+
+            const activeBtn = document.getElementById(`btn-role-${role}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-slate-900', 'text-slate-300');
+                activeBtn.classList.add('bg-sky-500', 'text-white');
+            }
+
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.compliance-card');
+
+            cards.forEach(card => {
+                const cardRole = card.getAttribute('data-role');
+                const cardText = card.textContent.toLowerCase();
+
+                const matchesRole = (currentRoleFilter === 'all') || (cardRole === currentRoleFilter);
+                const matchesSearch = cardText.includes(searchTerm);
+
+                if (matchesRole && matchesSearch) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Live Search Input Listener
+        document.getElementById('searchInput').addEventListener('input', applyFilters);
+    </script>
+</body>
+</html>
